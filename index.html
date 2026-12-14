@@ -37,3 +37,175 @@ header {
 }
 
 .logo span {
+    color: #e53935;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #171717, #8d1717);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    background: #e53935;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 55px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.about {
+    text-align: center;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: auto;
+}
+
+.events {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.event-card h3 {
+    color: #a51d1d;
+    margin-bottom: 14px;
+}
+
+.event-card p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.event-card a {
+    display: inline-block;
+    margin-top: 12px;
+    background: #171717;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.payment {
+    background: #fff;
+    text-align: center;
+    line-height: 2;
+}
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AJCS <span>BILLETTERIE</span></div>
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#evenements">Événements</a>
+        <a href="#paiement">Paiement</a>
+    </nav>
+</header>
+
+<div class="hero" id="accueil">
+    <h1>Bienvenue à la billetterie AJCS</h1>
+    <p>
+        Achetez vos billets en ligne et participez
+        aux événements de l'Association des Jeunes Club Scientifique.
+        <br>
+        Jeunesse éclairée, société transformée !
+    </p>
+    <a href="#evenements" class="btn">Découvrir les événements</a>
+</div>
+
+<section id="apropos">
+    <h2 class="section-title">À propos de l'AJCS</h2>
+    <p class="about">
+        L'Association des Jeunes Club Scientifique est une organisation
+        qui œuvre pour améliorer la mentalité des jeunes afin qu'ils
+        deviennent utiles dans la société.
+        <br><br>
+        Ensemble, construisons une génération appelée à changer des vies.
+    </p>
+</section>
+
+<section id="evenements">
+    <h2 class="section-title">Nos événements</h2>
+
+    <div class="events">
+        <div class="event-card">
+            <h3>Événement AJCS</h3>
+            <p>Découvrez nos prochaines activités et participez à nos rencontres.</p>
+            <p><strong>Billetterie :</strong> Bientôt disponible</p>
+            <a href="https://wa.me/" target="_blank">Nous contacter</a>
+        </div>
+
+        <div class="event-card">
+            <h3>Activités de la jeunesse</h3>
+            <p>Des moments de partage, de découverte et de transformation.</p>
+            <p><strong>Billetterie :</strong> Bientôt disponible</p>
+            <a href="https://wa.me/" target="_blank">Nous contacter</a>
+        </div>
+    </div>
+</section>
+
+<section class="payment" id="paiement">
+    <h2 class="section-title">Moyens de paiement</h2>
+    <p> M-Pesa | Orange Money | Airtel Money </p>
+    <p>Les instructions de paiement seront affichées lors de l'achat du billet.</p>
+</section>
+
+<footer>
+    <h3>AJCS - Association des Jeunes Club Scientifique</h3>
+    <p>Jeunesse éclairée, société transformée !</p>
+    <p>© 2026 - Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
