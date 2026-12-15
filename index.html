@@ -274,14 +274,4 @@ document.getElementById("reservationForm").addEventListener("submit", async func
 
 </body>
 </html>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "TON_PROJECT_URL";
-const SUPABASE_KEY = "TA_PUBLISHABLE_KEY";
-</script>
-<script>
-const { createClient } = supabase;
-const ajcsDB = createClient(SUPABASE_URL, SUPABASE_KEY);
-    console.log("Connexion AJCS prête", ajcsDB);
-    alert("AJCS fonctionne");
-</script>
+
