@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration AJCS</title>
+<style>
+body {
+  font-family: Arial;
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 40px 15px;
+}
+.login {
+  background: #222;
+  padding: 25px;
+  border-radius: 12px;
+  max-width: 350px;
+  margin: auto;
+}
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #c90024;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="login">
+<h2>ADMINISTRATION AJCS</h2>
+<p>Espace réservé au président</p>
+
+<input type="text" id="identifiant" placeholder="Identifiant">
+
+<input type="password" id="motdepasse" placeholder="Mot de passe">
+
+<button onclick="connexion()">Se connecter</button>
+
+<p id="message"></p>
+</div>
+
+<script>
+function connexion() {
+  document.getElementById("message").textContent =
+  "La connexion sécurisée doit encore être configurée.";
+}
+</script>
+
+</body>
+</html>
