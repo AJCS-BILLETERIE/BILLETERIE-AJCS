@@ -2,265 +2,174 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Billetterie AJCS</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billetterie AJCS</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
-    color: #222;
-}
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      color: #222;
+    }
 
-header {
-    background: #111;
-    color: white;
-    padding: 22px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
+    header {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      border-bottom: 5px solid #d71920;
+    }
 
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #fff;
-}
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+    }
 
-.logo span {
-    color: #e53935;
-}
+    header p {
+      color: #ddd;
+    }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
-    font-size: 14px;
-}
+    .container {
+      max-width: 550px;
+      margin: 30px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #0002;
+    }
 
-.hero {
-    background: linear-gradient(120deg, #171717, #8d1717);
-    color: white;
-    text-align: center;
-    padding: 85px 20px;
-}
+    h2 {
+      text-align: center;
+      color: #c4161c;
+    }
 
-.hero h1 {
-    font-size: 38px;
-    margin-bottom: 18px;
-}
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: bold;
+    }
 
-.hero p {
-    font-size: 17px;
-    line-height: 1.6;
-    margin-bottom: 28px;
-}
+    input, select {
+      width: 100%;
+      padding: 13px;
+      margin-top: 7px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 16px;
+    }
 
-.btn {
-    display: inline-block;
-    background: #e53935;
-    color: white;
-    padding: 14px 28px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-}
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 15px;
+      background: #159447;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-section {
-    padding: 55px 7%;
-}
+    button:hover {
+      background: #107638;
+    }
 
-.section-title {
-    text-align: center;
-    font-size: 28px;
-    margin-bottom: 30px;
-}
+    .info {
+      background: #f8eeee;
+      padding: 15px;
+      border-radius: 8px;
+      line-height: 1.7;
+    }
 
-.about {
-    text-align: center;
-    line-height: 1.8;
-    max-width: 750px;
-    margin: auto;
-}
-
-.events {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 22px;
-}
-
-.event-card {
-    background: white;
-    border-radius: 10px;
-    padding: 25px;
-    box-shadow: 0 3px 12px #00000012;
-}
-
-.event-card h3 {
-    color: #a51d1d;
-    margin-bottom: 14px;
-}
-
-.event-card p {
-    margin-bottom: 10px;
-    line-height: 1.5;
-}
-
-.event-card a {
-    display: inline-block;
-    margin-top: 12px;
-    background: #171717;
-    color: white;
-    padding: 11px 18px;
-    border-radius: 5px;
-    text-decoration: none;
-}
-
-.payment {
-    background: #fff;
-    text-align: center;
-    line-height: 2;
-}
-
-footer {
-    background: #111;
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-    line-height: 1.8;
-}
-</style>
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">
-    <img src="78b11d16-2ffd-4d68-8401-b618ab3e6f9c.jpg" alt="Logo AJCS" style="height:65px; width:auto;">
-    AJCS <span>BILLETTERIE</span>
-</div>
-    <nav>
-        <a href="#accueil">Accueil</a>
-        <a href="#apropos">À propos</a>
-        <a href="#evenements">Événements</a>
-        <a href="#paiement">Paiement</a>
-    </nav>
-</header>
-
-<div class="hero" id="accueil">
-    <h1>Bienvenue à la billetterie AJCS</h1>
-    <p>
-        Achetez vos billets en ligne et participez
-        aux événements de l'Association des Jeunes Club Scientifique.
-        <br>
-        Jeunesse éclairée, société transformée !
-    </p>
-    <a href="#evenements" class="btn">Découvrir les événements</a>
-</div>
-
-<section id="apropos">
-    <h2 class="section-title">À propos de l'AJCS</h2>
-    <p class="about">
-        L'Association des Jeunes Club Scientifique est une organisation
-        qui œuvre pour améliorer la mentalité des jeunes afin qu'ils
-        deviennent utiles dans la société.
-        <br><br>
-        Ensemble, construisons une génération appelée à changer des vies.
-    </p>
-</section>
-
-<section id="evenements">
-    <h2 class="section-title">Nos événements</h2>
-
-    <div class="events">
-        <div class="event-card">
-            <h3>Événement AJCS</h3>
-            <p>Découvrez nos prochaines activités et participez à nos rencontres.</p>
-            <p><strong>Billetterie :</strong> Bientôt disponible</p>
-            <a href="https://wa.me/" target="_blank">Nous contacter</a>
-        </div>
-        <div class="event-card">
-    <h3>PICNIC AJCS</h3>
-    <p>Date : Janvier 2027 (date à confirmer)</p>
-    <p>Sans transport : <strong>5 $</strong></p>
-    <p>Avec transport : <strong>8 $</strong></p>
-    <p>Organisé par l'Association des Jeunes Club Scientifique</p>
-            <form id="reservationForm">
-  <h3>Réservation PICNIC AJCS</h3>
-
-  <label>Nom complet</label>
-  <input type="text" name="nom" placeholder="Votre nom complet" required>
-
-  <label>Numéro de téléphone</label>
-  <input type="tel" name="telephone" placeholder="Votre numéro" required>
-
-  <label>Choisir votre billet</label>
-  <select name="billet" required>
-    <option value="">Choisir</option>
-    <option value="5">5 $ - Sans transport</option>
-    <option value="8">8 $ - Avec transport</option>
-  </select>
-
-  <label>Moyen de paiement</label>
-  <select name="paiement" required>
-    <option value="">Choisir</option>
-    <option>Airtel Money - 0893913757</option>
-    <option>Orange Money - 0973847233</option>
-  </select>
-
-  <label>Capture de la transaction</label>
- <input type="text" name="preuve" placeholder="Test sans capture">
-
-  <button type="submit">Envoyer ma réservation</button>
-</form><script>
-document.getElementById("reservationForm").addEventListener("submit", async function(e) {
-
-  const nom = this.elements["nom"].value;
-  const telephone = this.elements["telephone"].value;
-  const billet = this.elements["billet"].value;
-  const paiement = this.elements["paiement"].value;
-
-  const message = "Bonjour AJCS ! Je souhaite réserver un billet PICNIC AJCS.\n"
-    + "Nom : " + nom + "\n"
-    + "Téléphone : " + telephone + "\n"
-    + "Billet : " + billet + "\n"
-    + "Paiement : " + paiement
-    + "\nJe vais joindre ma preuve de paiement.";
-
-  window.open("https://wa.me/243973847233?text=" + encodeURIComponent(message), "_blank");
-});
-</div>
-
-        <div class="event-card">
-            <h3>Activités de la jeunesse</h3>
-            <p>Des moments de partage, de découverte et de transformation.</p>
-            <p><strong>Billetterie :</strong> Bientôt disponible</p>
-            <a href="https://wa.me/" target="_blank">Nous contacter</a>
-        </div>
-    </div>
-</section>
-
-<section class="payment" id="paiement">
-    <h2 class="section-title">Moyens de paiement</h2>
-    <p> M-Pesa | Orange Money | Airtel Money </p>
-    <p>Les instructions de paiement seront affichées lors de l'achat du billet.</p>
-</section>
-
-<footer>
-    <h3>AJCS - Association des Jeunes Club Scientifique</h3>
+  <header>
+    <h1>AJCS</h1>
     <p>Jeunesse éclairée, société transformée !</p>
-    <p>© 2026 - Tous droits réservés</p>
-</footer>
+  </header>
+
+  <main class="container">
+    <h2>Billetterie PICNIC AJCS</h2>
+
+    <div class="info">
+      <strong>Choix des billets :</strong><br>
+      Billet sans transport : 5 $<br>
+      Billet avec transport : 8 $
+    </div>
+
+    <form id="reservationForm">
+
+      <label for="nom">Nom complet</label>
+      <input type="text" id="nom" name="nom" required>
+
+      <label for="telephone">Numéro de téléphone</label>
+      <input type="tel" id="telephone" name="telephone" required>
+
+      <label for="billet">Catégorie de billet</label>
+      <select id="billet" name="billet" required>
+        <option value="">Choisir un billet</option>
+        <option value="5 $ - Sans transport">5 $ - Sans transport</option>
+        <option value="8 $ - Avec transport">8 $ - Avec transport</option>
+      </select>
+
+      <label for="paiement">Moyen de paiement</label>
+      <select id="paiement" name="paiement" required>
+        <option value="">Choisir le moyen de paiement</option>
+        <option value="M-Pesa">M-Pesa</option>
+        <option value="Orange Money">Orange Money</option>
+        <option value="Airtel Money">Airtel Money</option>
+      </select>
+
+      <button type="submit">Réserver mon billet</button>
+
+    </form>
+  </main>
+
+  <footer>
+    Association des Jeunes Club Scientifique<br>
+    Au service de la communauté.
+  </footer>
+
+  <script>
+    document.getElementById("reservationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nom = document.getElementById("nom").value.trim();
+      const telephone = document.getElementById("telephone").value.trim();
+      const billet = document.getElementById("billet").value;
+      const paiement = document.getElementById("paiement").value;
+
+      const message =
+        "Bonjour AJCS ! Je souhaite réserver un billet PICNIC AJCS.\n\n" +
+        "Nom : " + nom + "\n" +
+        "Téléphone : " + telephone + "\n" +
+        "Billet : " + billet + "\n" +
+        "Paiement : " + paiement + "\n\n" +
+        "Je vais joindre ma preuve de paiement.";
+
+      const lien = "https://wa.me/243973847233?text=" +
+        encodeURIComponent(message);
+
+      window.open(lien, "_blank");
+    });
+  </script>
 
 </body>
 </html>
+
 
