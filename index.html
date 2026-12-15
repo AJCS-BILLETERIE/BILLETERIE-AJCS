@@ -222,7 +222,7 @@ footer {
 
   <button type="submit">Envoyer ma réservation</button>
 </form><script>
-document.getElementById("reservationForm").addEventListener("submit", function(e) {
+document.getElementById("reservationForm").addEventListener("submit", async function(e) {
   e.preventDefault();
 
   const nom = this.elements["nom"].value;
@@ -230,14 +230,23 @@ document.getElementById("reservationForm").addEventListener("submit", function(e
   const billet = this.elements["billet"].value;
   const paiement = this.elements["paiement"].value;
 
-  const message = "Bonjour AJCS ! Je souhaite réserver un billet PICNIC AJCS.%0A"
-    + "Nom : " + encodeURIComponent(nom) + "%0A"
-    + "Téléphone : " + encodeURIComponent(telephone) + "%0A"
-    + "Billet : " + encodeURIComponent(billet) + "%0A"
-    + "Paiement : " + encodeURIComponent(paiement)
-    + "%0AJe vais joindre ma preuve de paiement.";
+  const { error } = await ajcsDB
+    .from("réservation")
+    .insert([{ nom, telephone, billet, paiement }]);
 
-  window.open("https://wa.me/243973847233?text=" + message, "_blank");
+  if (error) {
+    alert("Erreur : réservation non enregistrée. " + error.message);
+    return;
+  }
+
+  const message = "Bonjour AJCS ! Je souhaite réserver un billet PICNIC AJCS.\n"
+    + "Nom : " + nom + "\n"
+    + "Téléphone : " + telephone + "\n"
+    + "Billet : " + billet + "\n"
+    + "Paiement : " + paiement
+    + "\nJe vais joindre ma preuve de paiement.";
+
+  window.open("https://wa.me/243973847233?text=" + encodeURIComponent(message), "_blank");
 });
 </script>
 </div>
