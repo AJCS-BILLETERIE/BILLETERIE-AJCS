@@ -76,11 +76,41 @@ footer{background:#111;color:white;text-align:center;padding:25px}
 <a class="btn" href="index.html">Accéder à la billetterie</a>
 </section>
 
+
 <section id="adhesion">
-<h2>Rejoindre l'AJCS</h2>
-<p>Tu souhaites participer à nos activités et contribuer à notre vision ? Tu es le bienvenu !</p>
-<a class="btn" href="https://wa.me/243973847233">Nous contacter sur WhatsApp</a>
+  <h2>Rejoindre l'AJCS</h2>
+  <p>Tu souhaites participer à nos activités et contribuer à notre vision ? Remplis ce formulaire pour demander ton adhésion.</p>
+
+  <form id="adhesionForm">
+    <input type="text" name="nom" placeholder="Nom" required>
+    <input type="text" name="postnom" placeholder="Postnom" required>
+    <input type="text" name="prenom" placeholder="Prénom" required>
+    <input type="tel" name="telephone" placeholder="Numéro WhatsApp" required>
+    <input type="text" name="adresse" placeholder="Adresse" required>
+    <input type="text" name="etudes" placeholder="Niveau d'études" required>
+    <textarea name="motivation" placeholder="Pourquoi souhaites-tu rejoindre l'AJCS ?" required></textarea>
+    <button type="submit" class="btn">Envoyer ma demande</button>
+  </form>
 </section>
+
+<script>
+document.getElementById("adhesionForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const f = this;
+  const message = "DEMANDE D'ADHÉSION AJCS%0A" +
+    "Nom : " + encodeURIComponent(f.nom.value) + "%0A" +
+    "Postnom : " + encodeURIComponent(f.postnom.value) + "%0A" +
+    "Prénom : " + encodeURIComponent(f.prenom.value) + "%0A" +
+    "Téléphone : " + encodeURIComponent(f.telephone.value) + "%0A" +
+    "Adresse : " + encodeURIComponent(f.adresse.value) + "%0A" +
+    "Études : " + encodeURIComponent(f.etudes.value) + "%0A" +
+    "Motivation : " + encodeURIComponent(f.motivation.value);
+
+  window.open("https://wa.me/243973847233?text=" + message, "_blank");
+});
+</script>
+
 
 <section class="contact" id="contact">
 <h2>Nous contacter</h2>
