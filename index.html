@@ -223,8 +223,6 @@ footer {
   <button type="submit">Envoyer ma réservation</button>
 </form><script>
 document.getElementById("reservationForm").addEventListener("submit", async function(e) {
-document.getElementById("reservationForm").addEventListener("submit", function(e) {
-  e.preventDefault();
 
   const nom = this.elements["nom"].value;
   const telephone = this.elements["telephone"].value;
