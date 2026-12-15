@@ -2,298 +2,403 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  
-<!DOCTYPE html>
-<html lang="fr">
-<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Association des Jeunes Club Scientifique - Jeunesse éclairée, société transformée.">
 <title>AJCS | Association des Jeunes Club Scientifique</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#222;background:#f5f5f5}
-header{background:#111;color:white;padding:22px;text-align:center;border-bottom:5px solid #d71920}
-header h1{margin:0;font-size:25px}
-header p{color:#ddd}
-nav{background:#222;display:flex;justify-content:center;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;padding:14px 12px;font-size:14px}
-nav a:hover{background:#d71920}
-.hero{background:#171717;color:white;text-align:center;padding:75px 20px}
-.hero h2{font-size:35px;margin:0 0 15px}
-.hero p{font-size:18px;line-height:1.6}
-.btn{display:inline-block;background:#d71920;color:white;padding:13px 22px;text-decoration:none;border-radius:6px;margin:10px}
-section{padding:45px 20px;max-width:1000px;margin:auto}
-section h2{text-align:center;color:#c4161c}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:white;padding:22px;border-radius:10px;box-shadow:0 2px 10px #0001}
-.card h3{color:#c4161c}
-.contact{text-align:center;background:#eee}
-footer{background:#111;color:white;text-align:center;padding:25px}
+:root {
+  --red: #c8202f;
+  --dark: #171717;
+  --light: #f7f7f7;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--dark);
+  line-height: 1.6;
+  background: var(--light);
+}
+header {
+  background: var(--dark);
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.logo { font-size: 23px; font-weight: bold; color: white; }
+.logo span { color: #ef3949; }
+nav { display: flex; flex-wrap: wrap; gap: 15px; }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover { color: #ff6470; }
+.hero {
+  background: linear-gradient(120deg, #171717, #4a1119);
+  color: white;
+  text-align: center;
+  padding: 90px 20px;
+}
+.hero h1 { font-size: 38px; margin: 0 0 15px; }
+.hero p { font-size: 19px; max-width: 700px; margin: auto; }
+.hero .btn { margin-top: 25px; }
+section { padding: 55px 7%; }
+section h2 {
+  text-align: center;
+  color: var(--red);
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+.intro { text-align: center; max-width: 850px; margin: auto; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000012;
+}
+.card h3 { color: var(--red); margin-top: 0; }
+.btn {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn:hover { background: #991724; }
+.dark-section { background: #202020; color: white; }
+.dark-section h2 { color: #ff6875; }
+form {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  color: #222;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #00000012;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+}
+textarea { min-height: 100px; resize: vertical; }
+form .btn { width: 100%; font-size: 16px; }
+.note {
+  background: #fff3cd;
+  padding: 14px;
+  border-radius: 7px;
+  font-size: 14px;
+  color: #664d03;
+}
+.price {
+  font-size: 27px;
+  color: var(--red);
+  font-weight: bold;
+}
+footer {
+  background: #111;
+  color: white;
+  padding: 35px 7%;
+  text-align: center;
+}
+footer a { color: #ff7580; }
+.small { font-size: 13px; opacity: .8; }
+@media(max-width:600px) {
+  header { justify-content: center; }
+  nav { justify-content: center; }
+  .hero { padding: 65px 18px; }
+  .hero h1 { font-size: 29px; }
+  section { padding: 42px 5%; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>ASSOCIATION DES JEUNES CLUB SCIENTIFIQUE</h1>
-<p>AJCS – Jeunesse éclairée, société transformée !</p>
+  <div class="logo">CLUB <span>SCIENTIFIQUE</span></div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">Qui sommes-nous</a>
+    <a href="#vision">Notre vision</a>
+    <a href="#activites">Activités</a>
+    <a href="#evenements">Événements</a>
+    <a href="#billetterie">Billetterie</a>
+    <a href="#adhesion">Adhésion</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<nav>
-<a href="#accueil">Accueil</a>
-<a href="#presentation">Présentation</a>
-<a href="#activites">Activités</a>
-<a href="#evenements">Événements</a>
-<a href="#adhesion">Adhésion</a>
-<a href="#contact">Contact</a>
-</nav>
+<main>
 
-<div class="hero" id="accueil">
-<h2>Bienvenue à l'AJCS</h2>
-<p>Une jeunesse consciente, responsable et engagée pour transformer la société.</p>
-<a class="btn" href="#presentation">Découvrir l'AJCS</a>
-<a class="btn" href="index.html">Billetterie</a>
-</div>
+<section class="hero" id="accueil">
+  <h1>ASSOCIATION DES JEUNES CLUB SCIENTIFIQUE</h1>
+  <p>Jeunesse éclairée, société transformée !</p>
+  <p>Ensemble, construisons une génération utile à la société.</p>
+  <a href="#adhesion" class="btn">Rejoindre l'AJCS</a>
+  <a href="#activites" class="btn">Découvrir nos activités</a>
+</section>
 
-<section id="presentation">
-<h2>Qui sommes-nous ?</h2>
-<p>L'Association des Jeunes Club Scientifique est une organisation de jeunesse engagée dans l'amélioration de la mentalité des jeunes afin qu'ils deviennent utiles dans la société.</p>
-<p>Notre vision est de former une génération responsable, solidaire et capable de contribuer positivement à sa communauté.</p>
+<section id="apropos">
+  <h2>Qui sommes-nous ?</h2>
+  <div class="intro">
+    <p>
+      L'Association des Jeunes Club Scientifique (AJCS) est une
+      association de jeunesse qui œuvre pour l'éveil des mentalités,
+      la responsabilité et l'engagement des jeunes dans la société.
+    </p>
+    <p>
+      Nous croyons qu'une jeunesse bien orientée peut contribuer
+      positivement au développement de sa communauté.
+    </p>
+  </div>
+</section>
+
+<section id="vision" class="dark-section">
+  <h2>Notre vision et nos objectifs</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Notre vision</h3>
+      <p>Améliorer la mentalité des jeunes pour qu'ils puissent être utiles dans la société.</p>
+    </div>
+    <div class="card">
+      <h3>Notre mission</h3>
+      <p>Accompagner les jeunes dans leur développement intellectuel, moral et social.</p>
+    </div>
+    <div class="card">
+      <h3>Nos valeurs</h3>
+      <p>Amour, respect, solidarité, responsabilité et engagement communautaire.</p>
+    </div>
+  </div>
 </section>
 
 <section id="activites">
-<h2>Nos activités</h2>
-<div class="cards">
-<div class="card"><h3>Formation</h3><p>Éveiller les capacités et les talents des jeunes.</p></div>
-<div class="card"><h3>Actions sociales</h3><p>Servir la communauté et soutenir les personnes dans le besoin.</p></div>
-<div class="card"><h3>Spiritualité</h3><p>Organiser des moments de prière et de partage.</p></div>
-<div class="card"><h3>Conférences</h3><p>Encourager la réflexion et le développement personnel.</p></div>
-</div>
+  <h2>Nos activités</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Formation et sensibilisation</h3>
+      <p>Des rencontres pour éveiller les consciences et développer les capacités des jeunes.</p>
+    </div>
+    <div class="card">
+      <h3>Actions communautaires</h3>
+      <p>Des initiatives de solidarité au service de la communauté.</p>
+    </div>
+    <div class="card">
+      <h3>Évangélisation et prière</h3>
+      <p>Des moments de partage, de prière et d'encouragement pour la jeunesse.</p>
+    </div>
+    <div class="card">
+      <h3>Rencontres et conférences</h3>
+      <p>Des espaces d'échange, de réflexion et de partage d'expériences.</p>
+    </div>
+  </div>
 </section>
 
-<section id="evenements">
-<h2>Nos événements</h2>
-<p>Retrouvez les activités, rencontres et grands rendez-vous organisés par l'AJCS.</p>
-<a class="btn" href="index.html">Accéder à la billetterie</a>
+<section id="evenements" class="dark-section">
+  <h2>Nos événements</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Journées communautaires</h3>
+      <p>Des actions de solidarité et de service auprès de la communauté.</p>
+    </div>
+    <div class="card">
+      <h3>Rencontres de la jeunesse</h3>
+      <p>Des occasions de se retrouver, d'apprendre et de grandir ensemble.</p>
+    </div>
+    <div class="card">
+      <h3>Journées de prière</h3>
+      <p>Des moments de communion et d'édification spirituelle.</p>
+    </div>
+  </div>
 </section>
 
+<section id="billetterie">
+  <h2>Billetterie AJCS</h2>
+  <div class="intro">
+    <p><strong>Réservation – Picnic AJCS</strong></p>
+    <p>Prépare ta participation et réserve ton billet en remplissant le formulaire ci-dessous.</p>
+  </div>
 
-<section id="adhesion">
+  <div class="grid" style="margin:25px 0">
+    <div class="card">
+      <h3>Billet sans transport</h3>
+      <div class="price">5 $</div>
+    </div>
+    <div class="card">
+      <h3>Billet avec transport</h3>
+      <div class="price">8 $</div>
+    </div>
+  </div>
+
+  <form id="reservationForm">
+    <h3>Formulaire de réservation</h3>
+
+    <label>Nom complet</label>
+    <input type="text" name="nom" placeholder="Ton nom complet" required>
+
+    <label>Numéro WhatsApp</label>
+    <input type="tel" name="telephone" placeholder="Ton numéro" required>
+
+    <label>Type de billet</label>
+    <select name="billet" required>
+      <option value="">Choisir un billet</option>
+      <option value="Sans transport - 5 dollars">Sans transport - 5 $</option>
+      <option value="Avec transport - 8 dollars">Avec transport - 8 $</option>
+    </select>
+
+    <label>Moyen de paiement</label>
+    <select name="paiement" required>
+      <option value="">Choisir le paiement</option>
+      <option value="M-Pesa">M-Pesa</option>
+      <option value="Orange Money">Orange Money</option>
+      <option value="Airtel Money">Airtel Money</option>
+    </select>
+
+    <label>Référence de transaction (si déjà payé)</label>
+    <input type="text" name="transaction" placeholder="Référence de paiement">
+
+    <p class="note">
+      Après avoir envoyé ta réservation sur WhatsApp, transmets
+      également ta preuve de paiement dans la conversation.
+      La réservation sera vérifiée manuellement par l'AJCS.
+    </p>
+
+    <button type="submit" class="btn">Réserver mon billet</button>
+  </form>
+</section>
+
+<section id="adhesion" class="dark-section">
   <h2>Rejoindre l'AJCS</h2>
-  <p>Tu souhaites participer à nos activités et contribuer à notre vision ? Remplis ce formulaire pour demander ton adhésion.</p>
+  <p class="intro">
+    Tu souhaites participer à nos activités et contribuer à notre vision ?
+    Remplis ce formulaire pour soumettre ta demande d'adhésion.
+  </p>
 
   <form id="adhesionForm">
+    <h3>Formulaire d'adhésion</h3>
+
+    <label>Nom</label>
     <input type="text" name="nom" placeholder="Nom" required>
+
+    <label>Postnom</label>
     <input type="text" name="postnom" placeholder="Postnom" required>
+
+    <label>Prénom</label>
     <input type="text" name="prenom" placeholder="Prénom" required>
+
+    <label>Numéro WhatsApp</label>
     <input type="tel" name="telephone" placeholder="Numéro WhatsApp" required>
+
+    <label>Adresse</label>
     <input type="text" name="adresse" placeholder="Adresse" required>
+
+    <label>Niveau d'études</label>
     <input type="text" name="etudes" placeholder="Niveau d'études" required>
-    <textarea name="motivation" placeholder="Pourquoi souhaites-tu rejoindre l'AJCS ?" required></textarea>
+
+    <label>Pourquoi souhaites-tu rejoindre l'AJCS ?</label>
+    <textarea name="motivation" placeholder="Ta motivation..." required></textarea>
+
     <button type="submit" class="btn">Envoyer ma demande</button>
   </form>
 </section>
 
+<section id="contact">
+  <h2>Nous contacter</h2>
+  <div class="intro">
+    <p><strong>Association des Jeunes Club Scientifique</strong></p>
+    <p>Au service de la communauté.</p>
+    <p>WhatsApp : +243 973 847 233</p>
+    <a class="btn" href="https://wa.me/243973847233" target="_blank" rel="noopener">
+      Nous contacter sur WhatsApp
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>ASSOCIATION DES JEUNES CLUB SCIENTIFIQUE</h3>
+  <p>Jeunesse éclairée, société transformée !</p>
+  <p>Ensemble, semons l'amour et redonnons le sourire.</p>
+  <p class="small">© 2026 AJCS – Tous droits réservés.</p>
+</footer>
+
 <script>
+const numeroAJCS = "243973847233";
+
+function ouvrirWhatsApp(message, formulaire) {
+  const lien = "https://wa.me/" + numeroAJCS +
+    "?text=" + encodeURIComponent(message);
+
+  const nouvelleFenetre = window.open(lien, "_blank");
+
+  if (!nouvelleFenetre) {
+    window.location.href = lien;
+  }
+
+  alert("Merci ! WhatsApp va s'ouvrir avec ta demande. Appuie sur Envoyer dans WhatsApp pour la transmettre à l'AJCS.");
+
+  formulaire.reset();
+}
+
 document.getElementById("adhesionForm").addEventListener("submit", function(e) {
   e.preventDefault();
 
   const f = this;
-  const message = "DEMANDE D'ADHÉSION AJCS%0A" +
-    "Nom : " + encodeURIComponent(f.nom.value) + "%0A" +
-    "Postnom : " + encodeURIComponent(f.postnom.value) + "%0A" +
-    "Prénom : " + encodeURIComponent(f.prenom.value) + "%0A" +
-    "Téléphone : " + encodeURIComponent(f.telephone.value) + "%0A" +
-    "Adresse : " + encodeURIComponent(f.adresse.value) + "%0A" +
-    "Études : " + encodeURIComponent(f.etudes.value) + "%0A" +
-    "Motivation : " + encodeURIComponent(f.motivation.value);
 
-  window.open("https://wa.me/243973847233?text=" + message, "_blank");
+  const message =
+    "DEMANDE D'ADHESION AJCS\n\n" +
+    "Nom : " + f.elements["nom"].value + "\n" +
+    "Postnom : " + f.elements["postnom"].value + "\n" +
+    "Prenom : " + f.elements["prenom"].value + "\n" +
+    "Telephone : " + f.elements["telephone"].value + "\n" +
+    "Adresse : " + f.elements["adresse"].value + "\n" +
+    "Etudes : " + f.elements["etudes"].value + "\n" +
+    "Motivation : " + f.elements["motivation"].value;
+
+  ouvrirWhatsApp(message, f);
 });
-  
-<section class="contact" id="contact">
-<h2>Nous contacter</h2>
-<p>Association des Jeunes Club Scientifique</p>
-<p>WhatsApp : +243 97 38 47 233</p>
-<a class="btn" href="https://wa.me/243973847233">Écrire à l'AJCS</a>
-</section>
 
-<footer>
-<p>AJCS – Au service de la communauté.</p>
-<p>Jeunesse éclairée, société transformée !</p>
-</footer>
+document.getElementById("reservationForm").addEventListener("submit", function(e) {
+  e.preventDefault();
 
-</body>
-</html>
+  const f = this;
 
-  <meta name="google-site-verification" content="AE73iOwPVcgIN9k3DYi9eW_rFXDzZmvOg8C_LA88a8c" />
-  <meta charset="UTF-8"> 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Billetterie AJCS</title>
+  const message =
+    "NOUVELLE RESERVATION PICNIC AJCS\n\n" +
+    "Nom : " + f.elements["nom"].value + "\n" +
+    "Telephone : " + f.elements["telephone"].value + "\n" +
+    "Billet : " + f.elements["billet"].value + "\n" +
+    "Paiement : " + f.elements["paiement"].value + "\n" +
+    "Reference : " + (f.elements["transaction"].value || "Non renseignée");
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f2f2f2;
-      color: #222;
-    }
-
-    header {
-      background: #111;
-      color: white;
-      text-align: center;
-      padding: 30px 15px;
-      border-bottom: 5px solid #d71920;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 30px;
-    }
-
-    header p {
-      color: #ddd;
-    }
-
-    .container {
-      max-width: 550px;
-      margin: 30px auto;
-      padding: 25px;
-      background: white;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px #0002;
-    }
-
-    h2 {
-      text-align: center;
-      color: #c4161c;
-    }
-
-    label {
-      display: block;
-      margin-top: 16px;
-      font-weight: bold;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 13px;
-      margin-top: 7px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
-      font-size: 16px;
-    }
-
-    button {
-      width: 100%;
-      margin-top: 24px;
-      padding: 15px;
-      background: #159447;
-      color: white;
-      border: none;
-      border-radius: 7px;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #107638;
-    }
-
-    .info {
-      background: #f8eeee;
-      padding: 15px;
-      border-radius: 8px;
-      line-height: 1.7;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #666;
-    }
-  </style>
-</head>
-
-<body>
-
-  <header>
-    <h1>AJCS</h1>
-    <p>Jeunesse éclairée, société transformée !</p>
-  </header>
-
-  <main class="container">
-    <h2>Billetterie PICNIC AJCS</h2>
-
-    <div class="info">
-      <strong>Choix des billets :</strong><br>
-      Billet sans transport : 5 $<br>
-      Billet avec transport : 8 $
-    </div>
-
-    <form id="reservationForm">
-
-      <label for="nom">Nom complet</label>
-      <input type="text" id="nom" name="nom" required>
-
-      <label for="telephone">Numéro de téléphone</label>
-      <input type="tel" id="telephone" name="telephone" required>
-
-      <label for="billet">Catégorie de billet</label>
-      <select id="billet" name="billet" required>
-        <option value="">Choisir un billet</option>
-        <option value="5 $ - Sans transport">5 $ - Sans transport</option>
-        <option value="8 $ - Avec transport">8 $ - Avec transport</option>
-      </select>
-
-      <label for="paiement">Moyen de paiement</label>
-      <select id="paiement" name="paiement" required>
-        <option value="">Choisir le moyen de paiement</option>
-        <option value="M-Pesa">M-Pesa</option>
-        <option value="Orange Money">Orange Money</option>
-        <option value="Airtel Money">Airtel Money</option>
-      </select>
-
-      <button type="submit">Réserver mon billet</button>
-
-    </form>
-  </main>
-
-  <footer>
-    Association des Jeunes Club Scientifique<br>
-    Au service de la communauté.
-  </footer>
-
-  <script>
-    document.getElementById("reservationForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-
-      const nom = document.getElementById("nom").value.trim();
-      const telephone = document.getElementById("telephone").value.trim();
-      const billet = document.getElementById("billet").value;
-      const paiement = document.getElementById("paiement").value;
-
-      const message =
-        "Bonjour AJCS ! Je souhaite réserver un billet PICNIC AJCS.\n\n" +
-        "Nom : " + nom + "\n" +
-        "Téléphone : " + telephone + "\n" +
-        "Billet : " + billet + "\n" +
-        "Paiement : " + paiement + "\n\n" +
-        "Je vais joindre ma preuve de paiement.";
-
-      const lien = "https://wa.me/243973847233?text=" +
-        encodeURIComponent(message);
-
-      window.open(lien, "_blank");
-    });
-  </script>
+  ouvrirWhatsApp(message, f);
+});
+</script>
 
 </body>
 </html>
+
 
 
