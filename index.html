@@ -221,7 +221,25 @@ footer {
  <input type="text" name="preuve" placeholder="Test sans capture">
 
   <button type="submit">Envoyer ma réservation</button>
-</form>
+</form><script>
+document.getElementById("reservationForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nom = this.elements["nom"].value;
+  const telephone = this.elements["telephone"].value;
+  const billet = this.elements["billet"].value;
+  const paiement = this.elements["paiement"].value;
+
+  const message = "Bonjour AJCS ! Je souhaite réserver un billet PICNIC AJCS.%0A"
+    + "Nom : " + encodeURIComponent(nom) + "%0A"
+    + "Téléphone : " + encodeURIComponent(telephone) + "%0A"
+    + "Billet : " + encodeURIComponent(billet) + "%0A"
+    + "Paiement : " + encodeURIComponent(paiement)
+    + "%0AJe vais joindre ma preuve de paiement.";
+
+  window.open("https://wa.me/243973847233?text=" + message, "_blank");
+});
+</script>
 </div>
 
         <div class="event-card">
