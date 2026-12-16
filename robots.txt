@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ajcs-billeterie.github.io/BILLETERIE-AJCS/sitemap.xml
