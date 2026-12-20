@@ -362,60 +362,99 @@ footer a { color: #ff7580; }
 </footer>
 
 <script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
 const numeroAJCS = "243973847233";
 
-function ouvrirWhatsApp(message, formulaire) {
-  const lien = "https://wa.me/" + numeroAJCS +
+function ouvrirWhatsApp(message) {
+  window.location.href =
+    "https://wa.me/" + numeroAJCS +
     "?text=" + encodeURIComponent(message);
-
-  const nouvelleFenetre = window.open(lien, "_blank");
-
-  if (!nouvelleFenetre) {
-    window.location.href = lien;
-  }
-
-  alert("Merci ! WhatsApp va s'ouvrir avec ta demande. Appuie sur Envoyer dans WhatsApp pour la transmettre à l'AJCS.");
-
-  formulaire.reset();
 }
 
-document.getElementById("adhesionForm").addEventListener("submit", function(e) {
+// DEMANDE D'ADHÉSION
+document.getElementById("adhesionForm")
+.addEventListener("submit", function(e) {
   e.preventDefault();
 
   const f = this;
 
   const message =
-    "DEMANDE D'ADHESION AJCS\n\n" +
-    "Nom : " + f.elements["nom"].value + "\n" +
-    "Postnom : " + f.elements["postnom"].value + "\n" +
-    "Prenom : " + f.elements["prenom"].value + "\n" +
-    "Telephone : " + f.elements["telephone"].value + "\n" +
-    "Adresse : " + f.elements["adresse"].value + "\n" +
-    "Etudes : " + f.elements["etudes"].value + "\n" +
-    "Motivation : " + f.elements["motivation"].value;
+    "DEMANDE D'ADHÉSION AJCS\n\n" +
+    "Nom : " + f.nom.value + "\n" +
+    "Postnom : " + f.postnom.value + "\n" +
+    "Prénom : " + f.prenom.value + "\n" +
+    "Téléphone : " + f.telephone.value + "\n" +
+    "Adresse : " + f.adresse.value + "\n" +
+    "Études : " + f.etudes.value + "\n" +
+    "Motivation : " + f.motivation.value;
 
-  ouvrirWhatsApp(message, f);
+  ouvrirWhatsApp(message);
 });
 
-document.getElementById("reservationForm").addEventListener("submit", function(e) {
+// BILLETTERIE QR
+const zoneBillet = document.createElement("div");
+zoneBillet.id = "billetQR";
+zoneBillet.className = "card";
+zoneBillet.style.cssText =
+  "display:none;text-align:center;margin:25px auto;max-width:400px";
+
+document.getElementById("reservationForm")
+  .after(zoneBillet);
+
+document.getElementById("reservationForm")
+.addEventListener("submit", function(e) {
   e.preventDefault();
 
   const f = this;
 
-  const message =
-    "NOUVELLE RESERVATION PICNIC AJCS\n\n" +
-    "Nom : " + f.elements["nom"].value + "\n" +
-    "Telephone : " + f.elements["telephone"].value + "\n" +
-    "Billet : " + f.elements["billet"].value + "\n" +
-    "Paiement : " + f.elements["paiement"].value + "\n" +
-    "Reference : " + (f.elements["transaction"].value || "Non renseignée");
+  const identifiant = "AJCS-" +
+    crypto.randomUUID().slice(0, 8).toUpperCase();
 
-  ouvrirWhatsApp(message, f);
+  const nom = f.nom.value;
+  const billet = f.billet.value;
+
+  zoneBillet.style.display = "block";
+
+  zoneBillet.innerHTML = `
+    <h2>BILLET AJCS</h2>
+    <h3>Picnic AJCS</h3>
+    <div id="qrcode" style="display:flex;justify-content:center"></div>
+    <p><strong>Référence :</strong> ${identifiant}</p>
+    <p style="color:#c8202f">
+      En attente de validation du paiement
+    </p>
+    <button class="btn" id="envoyerReservation">
+      Envoyer sur WhatsApp
+    </button>
+  `;
+
+  new QRCode(document.getElementById("qrcode"), {
+    text: identifiant,
+    width: 180,
+    height: 180
+  });
+
+  const message =
+    "NOUVELLE RÉSERVATION PICNIC AJCS\n\n" +
+    "Référence : " + identifiant + "\n" +
+    "Nom : " + nom + "\n" +
+    "Téléphone : " + f.telephone.value + "\n" +
+    "Billet : " + billet + "\n" +
+    "Paiement : " + f.paiement.value + "\n" +
+    "Transaction : " +
+    (f.transaction.value || "Non renseignée") +
+    "\n\nMerci de vérifier mon paiement.";
+
+  document.getElementById("envoyerReservation")
+    .onclick = function() {
+      ouvrirWhatsApp(message);
+    };
+
+  zoneBillet.scrollIntoView({behavior:"smooth"});
 });
 </script>
 
 </body>
 </html>
-
-
-
