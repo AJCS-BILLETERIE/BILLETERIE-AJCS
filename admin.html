@@ -3,163 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Billetterie officielle AJCS</title>
-
+<title>Administration AJCS</title>
 <style>
-*{box-sizing:border-box}
 body{
-margin:0;
 font-family:Arial,sans-serif;
 background:#f2f2f2;
-color:#222;
+margin:0;
+padding:20px;
 }
-header{
-background:#171717;
-color:white;
-text-align:center;
-padding:30px 15px;
-border-bottom:5px solid #d60000;
-}
-header h1{margin:5px 0;font-size:30px}
-header p{margin:5px}
 main{
 max-width:500px;
-margin:25px auto;
+margin:auto;
 background:white;
 padding:25px;
-border-radius:16px;
-box-shadow:0 4px 15px #0002;
+border-radius:15px;
 }
-h2{text-align:center;color:#c90000}
+h1,h2{
+text-align:center;
+color:#c90000;
+}
 label{
 display:block;
+margin-top:15px;
 font-weight:bold;
-margin-top:18px;
 }
-input,select{
+input,select,button{
 width:100%;
 padding:13px;
 margin-top:8px;
-border:1px solid #ccc;
+box-sizing:border-box;
 border-radius:8px;
 font-size:16px;
 }
+input,select{
+border:1px solid #ccc;
+}
 button{
-width:100%;
-margin-top:25px;
-padding:15px;
 background:#c90000;
 color:white;
-border:0;
-border-radius:10px;
-font-size:17px;
-font-weight:bold;
+border:none;
 cursor:pointer;
-}
-.info{
-background:#fff1f1;
-padding:15px;
-border-radius:10px;
 margin-top:20px;
-text-align:center;
 }
-footer{
-text-align:center;
-padding:20px;
-color:#555;
+canvas{
+width:100%;
+margin-top:20px;
+border-radius:10px;
 }
 </style>
 </head>
-
 <body>
-
-<header>
-<p>Association des Jeunes</p>
-<h1>CLUB SCIENTIFIQUE</h1>
-<p>Billetterie officielle AJCS</p>
-</header>
-
 <main>
-<h2>Bonjour et bienvenue !</h2>
-<p style="text-align:center">
-Bienvenue à la billetterie officielle de l'AJCS.
-</p>
-
-<h2>🎟️ Billet PICNIC AJCS</h2>
-
-<form id="reservation">
+<h1>ADMINISTRATION AJCS</h1>
+<h2>Créer un billet PICNIC</h2>
 
 <label>Nom complet</label>
-<input id="nom" type="text"
-placeholder="Entrez votre nom complet" required>
+<input id="nom" placeholder="Nom du participant">
 
-<label>Numéro de téléphone</label>
-<input id="telephone" type="tel"
-placeholder="+243..." required>
-
-<label>Choisissez votre billet</label>
-<select id="billet" required>
-<option value="">Sélectionnez un billet</option>
-<option value="5 $ - Sans transport">
-5 $ — Sans transport
-</option>
-<option value="8 $ - Avec transport">
-8 $ — Avec transport
-</option>
+<label>Type de billet</label>
+<select id="billet">
+<option>5 $ - Sans transport</option>
+<option>8 $ - Avec transport</option>
 </select>
 
-<label>Mode de paiement</label>
-<select id="paiement" required>
-<option value="">Choisissez le mode de paiement</option>
+<label>Paiement</label>
+<select id="paiement">
 <option>Orange Money</option>
 <option>Airtel Money</option>
 </select>
 
-<button type="submit">
-Réserver mon billet
+<label>
+<input type="checkbox" id="valide" style="width:auto">
+J'ai vérifié le paiement
+</label>
+
+<button onclick="creerBillet()">
+Créer le billet
 </button>
 
-</form>
+<canvas id="ticket" width="1000" height="600"
+hidden></canvas>
 
-<div class="info">
-<strong>Important :</strong>
-<br><br>
-Votre billet sera envoyé après vérification
-et validation de votre paiement par l'AJCS.
-</div>
+<button id="download" hidden onclick="telecharger()">
+Télécharger le billet
+</button>
+
+<p id="reference"></p>
 </main>
 
-<footer>
-© 2026 AJCS — Billetterie officielle
-</footer>
-
 <script>
-document.getElementById("reservation")
-.addEventListener("submit",function(e){
-
-e.preventDefault();
-
-const nom=document.getElementById("nom").value;
-const tel=document.getElementById("telephone").value;
+function creerBillet(){
+const nom=document.getElementById("nom").value.trim();
 const billet=document.getElementById("billet").value;
-const paiement=document.getElementById("paiement").value;
+const valide=document.getElementById("valide").checked;
 
-const message=
-"🎟️ RÉSERVATION PICNIC AJCS\n\n"+
-"Nom complet : "+nom+"\n"+
-"Téléphone : "+tel+"\n"+
-"Billet : "+billet+"\n"+
-"Paiement : "+paiement+"\n\n"+
-"Je souhaite réserver mon billet. "+
-"Je vais envoyer ma preuve de paiement.";
+if(!nom){
+alert("Entre le nom du participant.");
+return;
+}
 
-const url="https://wa.me/243973847233?text="
-+encodeURIComponent(message);
+if(!valide){
+alert("Vérifie d'abord le paiement.");
+return;
+}
 
-window.location.href=url;
+const numero="AJCS-"+Date.now().toString(36).toUpperCase();
+const canvas=document.getElementById("ticket");
+const ctx=canvas.getContext("2d");
 
-});
+canvas.hidden=false;
+
+ctx.fillStyle="#171717";
+ctx.fillRect(0,0,1000,600);
+
+ctx.fillStyle="#c90000";
+ctx.fillRect(0,0,1000,140);
+ctx.fillRect(0,560,1000,40);
+
+ctx.textAlign="center";
+ctx.fillStyle="white";
+ctx.font="bold 45px Arial";
+ctx.fillText("BILLET PICNIC AJCS",500,85);
+
+ctx.font="28px Arial";
+ctx.fillText("Association des Jeunes Club Scientifique",500,195);
+
+ctx.font="bold 42px Arial";
+ctx.fillText(nom,500,285,900);
+
+ctx.font="32px Arial";
+ctx.fillText(billet,500,355);
+
+ctx.fillStyle="#80e69b";
+ctx.font="bold 32px Arial";
+ctx.fillText("PAIEMENT VALIDE",500,425);
+
+ctx.fillStyle="white";
+ctx.font="26px Arial";
+ctx.fillText(numero,500,505);
+
+document.getElementById("reference").textContent=
+"Référence : "+numero;
+
+document.getElementById("download").hidden=false;
+}
+
+function telecharger(){
+const lien=document.createElement("a");
+lien.download="Billet-AJCS.png";
+lien.href=document.getElementById("ticket")
+.toDataURL("image/png");
+lien.click();
+}
 </script>
-
 </body>
 </html>
