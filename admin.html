@@ -3,196 +3,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Administration Billetterie AJCS</title>
-
+<title>Administration AJCS</title>
 <style>
 *{box-sizing:border-box}
-body{
-font-family:Arial,sans-serif;
-background:#f2f2f2;
-margin:0;
-padding:15px;
-}
-main{
-max-width:550px;
-margin:auto;
-background:white;
-padding:22px;
-border-radius:15px;
-}
-h1,h2{
-text-align:center;
-color:#174d29;
-}
-label{
-display:block;
-margin-top:15px;
-font-weight:bold;
-}
-input,select,button{
-width:100%;
-padding:13px;
-margin-top:8px;
-border-radius:8px;
-font-size:16px;
-}
-input,select{
-border:1px solid #ccc;
+body{margin:0;padding:16px;background:#eee;font-family:Arial,sans-serif}
+main{max-width:560px;margin:auto;background:white;padding:20px;border-radius:16px}
+h1,h2{text-align:center;color:#173b23}
+label{display:block;margin-top:16px;font-weight:bold}
+input,select,button{font:inherit}
+input:not([type=checkbox]),select{
+width:100%;padding:12px;margin-top:8px;
+border:1px solid #aaa;border-radius:8px
 }
 button{
-background:#d93613;
-color:white;
-border:none;
-cursor:pointer;
-font-weight:bold;
-margin-top:18px;
+width:100%;padding:14px;margin-top:18px;
+background:#c93718;color:white;border:0;
+border-radius:10px;font-weight:bold;cursor:pointer
 }
-canvas{
-width:100%;
-margin-top:20px;
-border-radius:12px;
-}
+canvas{width:100%;margin-top:20px;border-radius:12px}
+[hidden]{display:none!important}
 </style>
 </head>
-
 <body>
 <main>
 <h1>ADMINISTRATION AJCS</h1>
 <h2>PICNIC — Édition 2</h2>
 
-<label>Nom complet</label>
+<label for="nom">Nom complet</label>
 <input id="nom" placeholder="Nom du participant">
 
-<label>Type de billet</label>
+<label for="billet">Type de billet</label>
 <select id="billet">
 <option>5 $ - Sans transport</option>
 <option>8 $ - Avec transport</option>
 </select>
 
-<label>Mode de paiement</label>
+<label for="paiement">Mode de paiement</label>
 <select id="paiement">
 <option>Orange Money</option>
 <option>Airtel Money</option>
 </select>
 
 <label>
-<input type="checkbox" id="valide" style="width:auto">
+<input type="checkbox" id="valide">
 J'ai vérifié le paiement
 </label>
 
-<button onclick="creerBillet()">Créer le billet</button>
-
+<button id="creer">Créer le billet</button>
 <canvas id="ticket" width="1200" height="700" hidden></canvas>
-
-<button id="download" hidden onclick="telecharger()">
-Télécharger le billet
-</button>
-
+<button id="download" hidden>Télécharger le billet</button>
 <p id="reference"></p>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
-function creerBillet(){
+const $=id=>document.getElementById(id);
 
-const nom=document.getElementById("nom").value.trim();
-const billet=document.getElementById("billet").value;
-const valide=document.getElementById("valide").checked;
+$("creer").onclick=function(){
+const nom=$("nom").value.trim();
+const billet=$("billet").value;
 
 if(!nom){
 alert("Entre le nom du participant.");
 return;
 }
-
-if(!valide){
+if(!$("valide").checked){
 alert("Vérifie d'abord le paiement.");
 return;
 }
+if(typeof qrcode==="undefined"){
+alert("Connecte-toi à Internet pour charger le QR code.");
+return;
+}
 
-const numero="AJCS-"+crypto.randomUUID().slice(0,8).toUpperCase();
+const numero="AJCS-"+crypto.randomUUID()
+.slice(0,8).toUpperCase();
 
-const canvas=document.getElementById("ticket");
-const ctx=canvas.getContext("2d");
+const qr=qrcode(0,"M");
+qr.addData(numero);
+qr.make();
 
-canvas.hidden=false;
+const canvas=$("ticket");
+const c=canvas.getContext("2d");
 
 // Fond vert foncé
-ctx.fillStyle="#102b19";
-ctx.fillRect(0,0,1200,700);
+c.fillStyle="#102819";
+c.fillRect(0,0,1200,700);
 
-// Bande orange
-ctx.fillStyle="#ff8500";
-ctx.fillRect(0,0,1200,18);
-
-// Bande rouge
-ctx.fillStyle="#c90000";
-ctx.fillRect(0,650,1200,50);
-
-// Motif nappe rouge et blanche
-for(let i=0;i<6;i++){
-for(let j=0;j<4;j++){
-ctx.fillStyle=(i+j)%2===0?"#d71920":"#ffffff";
-ctx.fillRect(i*25,j*25+18,25,25);
+// Nappe rouge et blanche
+for(let x=0;x<8;x++){
+for(let y=0;y<4;y++){
+c.fillStyle=(x+y)%2?"#ffffff":"#d71920";
+c.fillRect(x*25,y*25,25,25);
 }
 }
 
-// Titre
-ctx.textAlign="center";
-ctx.fillStyle="#ffffff";
-ctx.font="bold 34px Arial";
-ctx.fillText("CLUB SCIENTIFIQUE",600,75);
+// En-tête
+c.textAlign="center";
+c.fillStyle="#ffffff";
+c.font="bold 36px Arial";
+c.fillText("CLUB SCIENTIFIQUE",600,65);
 
-ctx.fillStyle="#ff8500";
-ctx.font="bold 85px Arial";
-ctx.fillText("PICNIC AJCS",600,175);
+c.fillStyle="#ff8500";
+c.font="bold 32px Arial";
+c.fillText("ORGANISE UN",600,105);
 
-ctx.fillStyle="#ffffff";
-ctx.font="bold 30px Arial";
-ctx.fillText("ÉDITION 2 • JANVIER 2027",600,225);
+// Grand titre façon affiche
+c.save();
+c.translate(600,275);
+c.scale(0.78,1);
+c.fillStyle="#fffdf4";
+c.font="900 180px Impact, Arial Black, sans-serif";
+c.fillText("PICNIC",0,0,1000);
+c.restore();
 
-// Séparateur
-ctx.fillStyle="#ff8500";
-ctx.fillRect(100,260,1000,5);
+c.fillStyle="#ff8500";
+c.fillRect(925,115,175,60);
+c.fillStyle="#ffffff";
+c.font="bold 34px Arial";
+c.fillText("ED.2",1012,157);
 
-// Participant
-ctx.fillStyle="#ffffff";
-ctx.font="bold 48px Arial";
-ctx.fillText(nom.toUpperCase(),600,345,1050);
+// Informations du participant
+c.fillStyle="#ffffff";
+c.font="bold 44px Arial";
+c.fillText(nom.toUpperCase(),420,355,730);
 
-// Type de billet
-ctx.fillStyle="#ffb33b";
-ctx.font="bold 38px Arial";
-ctx.fillText(billet,600,415);
+c.fillStyle="#ff9b18";
+c.font="bold 34px Arial";
+c.fillText(billet,420,410,730);
 
-// Lieu
-ctx.fillStyle="#ffffff";
-ctx.font="30px Arial";
-ctx.fillText("MONA PARADIS — NDJILI BRASSERIE",600,480);
+c.fillStyle="#ffffff";
+c.font="26px Arial";
+c.fillText("JANVIER 2027 • 08H00",420,465);
+c.fillText("MONA PARADIS",420,510);
+c.fillText("NDJILI BRASSERIE",420,548);
 
-// Validation
-ctx.fillStyle="#9cf5a9";
-ctx.font="bold 32px Arial";
-ctx.fillText("PAIEMENT VALIDÉ",600,545);
+c.fillStyle="#9cf5a9";
+c.font="bold 28px Arial";
+c.fillText("PAIEMENT VALIDÉ",420,600);
 
-// Référence
-ctx.fillStyle="#ffffff";
-ctx.font="26px Arial";
-ctx.fillText(numero,600,610);
+// QR code avec marge blanche
+const taille=220;
+const marge=16;
+const gauche=890;
+const haut=345;
 
-ctx.font="bold 26px Arial";
-ctx.fillText("BILLETTERIE OFFICIELLE AJCS",600,685);
+c.fillStyle="#ffffff";
+c.fillRect(gauche,haut,taille,taille);
 
-document.getElementById("reference").textContent=
-"Référence : "+numero;
+const n=qr.getModuleCount();
+const pas=(taille-2*marge)/n;
+c.fillStyle="#000000";
 
-document.getElementById("download").hidden=false;
+for(let r=0;r<n;r++){
+for(let col=0;col<n;col++){
+if(qr.isDark(r,col)){
+const x=Math.round(gauche+marge+col*pas);
+const y=Math.round(haut+marge+r*pas);
+const x2=Math.round(gauche+marge+(col+1)*pas);
+const y2=Math.round(haut+marge+(r+1)*pas);
+c.fillRect(x,y,x2-x,y2-y);
+}
+}
 }
 
-function telecharger(){
+// Référence et bande du bas
+c.fillStyle="#ffffff";
+c.font="22px Arial";
+c.fillText(numero,1000,595);
+
+c.fillStyle="#d71920";
+c.fillRect(0,640,1200,60);
+c.fillStyle="#ffffff";
+c.font="bold 27px Arial";
+c.fillText("BILLETTERIE OFFICIELLE AJCS",600,680);
+
+canvas.hidden=false;
+$("download").hidden=false;
+$("reference").textContent="Référence : "+numero;
+};
+
+$("download").onclick=function(){
 const lien=document.createElement("a");
-lien.download="Billet-PICNIC-AJCS.png";
-lien.href=document.getElementById("ticket").toDataURL("image/png");
+lien.download="Billet-PICNIC-"+Date.now()+".png";
+lien.href=$("ticket").toDataURL("image/png");
 lien.click();
-}
+};
 </script>
 </body>
 </html>
