@@ -2,122 +2,71 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Billetterie AJCS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billetterie officielle AJCS</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f2f2f2;
+color:#222;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f4f4;
-  color: #222;
+header{
+background:#171717;
+color:white;
+text-align:center;
+padding:30px 15px;
+border-bottom:5px solid #d60000;
 }
-
-header {
-  background: #111;
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-  border-bottom: 5px solid #d90000;
+header h1{margin:5px 0;font-size:30px}
+header p{margin:5px}
+main{
+max-width:500px;
+margin:25px auto;
+background:white;
+padding:25px;
+border-radius:16px;
+box-shadow:0 4px 15px #0002;
 }
-
-header h1 {
-  margin: 0;
-  font-size: 32px;
+h2{text-align:center;color:#c90000}
+label{
+display:block;
+font-weight:bold;
+margin-top:18px;
 }
-
-header p {
-  margin-bottom: 0;
+input,select{
+width:100%;
+padding:13px;
+margin-top:8px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:16px;
 }
-
-.container {
-  max-width: 600px;
-  margin: 25px auto;
-  padding: 15px;
+button{
+width:100%;
+margin-top:25px;
+padding:15px;
+background:#c90000;
+color:white;
+border:0;
+border-radius:10px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
 }
-
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 16px;
-  box-shadow: 0 4px 15px #00000015;
-  margin-bottom: 20px;
+.info{
+background:#fff1f1;
+padding:15px;
+border-radius:10px;
+margin-top:20px;
+text-align:center;
 }
-
-h2 {
-  color: #c90000;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin-top: 15px;
-}
-
-input, select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  margin-top: 7px;
-  font-size: 16px;
-}
-
-button {
-  width: 100%;
-  border: none;
-  border-radius: 9px;
-  padding: 15px;
-  margin-top: 15px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.reserve {
-  background: #d90000;
-  color: white;
-}
-
-.whatsapp {
-  background: #128c4a;
-  color: white;
-}
-
-.cancel {
-  background: #333;
-  color: white;
-}
-
-.payment {
-  background: #fff1f1;
-  border-left: 4px solid #d90000;
-  padding: 15px;
-  margin-top: 15px;
-  border-radius: 8px;
-}
-
-#resultat {
-  display: none;
-}
-
-.reference {
-  font-size: 23px;
-  font-weight: bold;
-  color: #c90000;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  background: #111;
-  color: white;
+footer{
+text-align:center;
+padding:20px;
+color:#555;
 }
 </style>
 </head>
@@ -125,150 +74,90 @@ footer {
 <body>
 
 <header>
-  <h1>BILLETTERIE AJCS</h1>
-  <p>Association des Jeunes Club Scientifique</p>
+<p>Association des Jeunes</p>
+<h1>CLUB SCIENTIFIQUE</h1>
+<p>Billetterie officielle AJCS</p>
 </header>
 
-<div class="container">
+<main>
+<h2>Bonjour et bienvenue !</h2>
+<p style="text-align:center">
+Bienvenue à la billetterie officielle de l'AJCS.
+</p>
 
-<div class="card">
-  <h2>🍃 PICNIC AJCS</h2>
-  <p>📅 Janvier 2027 — Date à confirmer</p>
-  <p>🎟️ Sans transport : <b>5$</b></p>
-  <p>🎟️ Avec transport : <b>8$</b></p>
+<h2>🎟️ Billet PICNIC AJCS</h2>
+
+<form id="reservation">
+
+<label>Nom complet</label>
+<input id="nom" type="text"
+placeholder="Entrez votre nom complet" required>
+
+<label>Numéro de téléphone</label>
+<input id="telephone" type="tel"
+placeholder="+243..." required>
+
+<label>Choisissez votre billet</label>
+<select id="billet" required>
+<option value="">Sélectionnez un billet</option>
+<option value="5 $ - Sans transport">
+5 $ — Sans transport
+</option>
+<option value="8 $ - Avec transport">
+8 $ — Avec transport
+</option>
+</select>
+
+<label>Mode de paiement</label>
+<select id="paiement" required>
+<option value="">Choisissez le mode de paiement</option>
+<option>Orange Money</option>
+<option>Airtel Money</option>
+</select>
+
+<button type="submit">
+Réserver mon billet
+</button>
+
+</form>
+
+<div class="info">
+<strong>Important :</strong>
+<br><br>
+Votre billet sera envoyé après vérification
+et validation de votre paiement par l'AJCS.
 </div>
-
-<div class="card" id="formulaire">
-  <h2>Réserver mon billet</h2>
-
-  <form id="reservation">
-
-    <label>Nom complet</label>
-    <input id="nom" required placeholder="Votre nom complet">
-
-    <label>Numéro de téléphone</label>
-    <input id="telephone" type="tel" required
-      placeholder="Votre numéro WhatsApp">
-
-    <label>Type de billet</label>
-    <select id="billet" required>
-      <option value="">Choisir un billet</option>
-      <option value="Sans transport - 5$">
-        Sans transport — 5$
-      </option>
-      <option value="Avec transport - 8$">
-        Avec transport — 8$
-      </option>
-    </select>
-
-    <label>Mode de paiement</label>
-    <select id="paiement" required>
-      <option value="">Choisir le paiement</option>
-      <option>Orange Money</option>
-      <option>Airtel Money</option>
-    </select>
-
-    <div class="payment">
-      <b>Numéros de paiement</b>
-      <p>🟠 Orange Money : 0893913757</p>
-      <p>🔴 Airtel Money : 0973847233</p>
-    </div>
-
-    <button type="submit" class="reserve">
-      Confirmer ma réservation
-    </button>
-
-  </form>
-</div>
-
-<div class="card" id="resultat">
-  <h2>Réservation préparée</h2>
-
-  <p>Votre référence :</p>
-  <div class="reference" id="reference"></div>
-
-  <p id="details"></p>
-
-  <p>
-    Envoyez votre réservation sur WhatsApp
-    avec la preuve de paiement.
-  </p>
-
-  <button class="whatsapp" id="envoyer">
-    Envoyer sur WhatsApp
-  </button>
-
-  <button class="cancel" id="annuler">
-    Annuler ma réservation
-  </button>
-
-</div>
-
-</div>
+</main>
 
 <footer>
-  © 2026 Billetterie AJCS
+© 2026 AJCS — Billetterie officielle
 </footer>
 
 <script>
-const formulaire = document.getElementById("reservation");
-const resultat = document.getElementById("resultat");
-const blocFormulaire = document.getElementById("formulaire");
+document.getElementById("reservation")
+.addEventListener("submit",function(e){
 
-let messageWhatsApp = "";
+e.preventDefault();
 
-formulaire.addEventListener("submit", function(e) {
-  e.preventDefault();
+const nom=document.getElementById("nom").value;
+const tel=document.getElementById("telephone").value;
+const billet=document.getElementById("billet").value;
+const paiement=document.getElementById("paiement").value;
 
-  const nom = document.getElementById("nom").value.trim();
-  const telephone = document.getElementById("telephone").value.trim();
-  const billet = document.getElementById("billet").value;
-  const paiement = document.getElementById("paiement").value;
+const message=
+"🎟️ RÉSERVATION PICNIC AJCS\n\n"+
+"Nom complet : "+nom+"\n"+
+"Téléphone : "+tel+"\n"+
+"Billet : "+billet+"\n"+
+"Paiement : "+paiement+"\n\n"+
+"Je souhaite réserver mon billet. "+
+"Je vais envoyer ma preuve de paiement.";
 
-  const reference = "AJCS-" +
-    Date.now().toString(36).toUpperCase();
+const url="https://wa.me/243973847233?text="
++encodeURIComponent(message);
 
-  document.getElementById("reference").textContent = reference;
+window.location.href=url;
 
-  document.getElementById("details").textContent =
-    nom + " | " + billet + " | " + paiement;
-
-  messageWhatsApp =
-    "Bonjour AJCS !\n\n" +
-    "Je souhaite réserver mon billet PICNIC AJCS.\n\n" +
-    "Nom : " + nom + "\n" +
-    "Téléphone : " + telephone + "\n" +
-    "Billet : " + billet + "\n" +
-    "Paiement : " + paiement + "\n" +
-    "Référence : " + reference + "\n\n" +
-    "Je vais joindre ma preuve de paiement.";
-
-  blocFormulaire.style.display = "none";
-  resultat.style.display = "block";
-
-  resultat.scrollIntoView({ behavior: "smooth" });
-});
-
-document.getElementById("envoyer").addEventListener("click", function() {
-  const url = "https://wa.me/243973847233?text=" +
-    encodeURIComponent(messageWhatsApp);
-
-  window.open(url, "_blank");
-});
-
-document.getElementById("annuler").addEventListener("click", function() {
-  if (confirm("Voulez-vous annuler cette réservation ?")) {
-    formulaire.reset();
-    messageWhatsApp = "";
-
-    document.getElementById("reference").textContent = "";
-    document.getElementById("details").textContent = "";
-
-    resultat.style.display = "none";
-    blocFormulaire.style.display = "block";
-
-    blocFormulaire.scrollIntoView({ behavior: "smooth" });
-  }
 });
 </script>
 
