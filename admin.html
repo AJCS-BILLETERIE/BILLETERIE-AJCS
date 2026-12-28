@@ -3,24 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Administration AJCS</title>
+<title>Administration Billetterie AJCS</title>
+
 <style>
+*{box-sizing:border-box}
 body{
 font-family:Arial,sans-serif;
 background:#f2f2f2;
 margin:0;
-padding:20px;
+padding:15px;
 }
 main{
-max-width:500px;
+max-width:550px;
 margin:auto;
 background:white;
-padding:25px;
+padding:22px;
 border-radius:15px;
 }
 h1,h2{
 text-align:center;
-color:#c90000;
+color:#174d29;
 }
 label{
 display:block;
@@ -31,7 +33,6 @@ input,select,button{
 width:100%;
 padding:13px;
 margin-top:8px;
-box-sizing:border-box;
 border-radius:8px;
 font-size:16px;
 }
@@ -39,23 +40,25 @@ input,select{
 border:1px solid #ccc;
 }
 button{
-background:#c90000;
+background:#d93613;
 color:white;
 border:none;
 cursor:pointer;
-margin-top:20px;
+font-weight:bold;
+margin-top:18px;
 }
 canvas{
 width:100%;
 margin-top:20px;
-border-radius:10px;
+border-radius:12px;
 }
 </style>
 </head>
+
 <body>
 <main>
 <h1>ADMINISTRATION AJCS</h1>
-<h2>Créer un billet PICNIC</h2>
+<h2>PICNIC — Édition 2</h2>
 
 <label>Nom complet</label>
 <input id="nom" placeholder="Nom du participant">
@@ -66,7 +69,7 @@ border-radius:10px;
 <option>8 $ - Avec transport</option>
 </select>
 
-<label>Paiement</label>
+<label>Mode de paiement</label>
 <select id="paiement">
 <option>Orange Money</option>
 <option>Airtel Money</option>
@@ -77,12 +80,9 @@ border-radius:10px;
 J'ai vérifié le paiement
 </label>
 
-<button onclick="creerBillet()">
-Créer le billet
-</button>
+<button onclick="creerBillet()">Créer le billet</button>
 
-<canvas id="ticket" width="1000" height="600"
-hidden></canvas>
+<canvas id="ticket" width="1200" height="700" hidden></canvas>
 
 <button id="download" hidden onclick="telecharger()">
 Télécharger le billet
@@ -93,6 +93,7 @@ Télécharger le billet
 
 <script>
 function creerBillet(){
+
 const nom=document.getElementById("nom").value.trim();
 const billet=document.getElementById("billet").value;
 const valide=document.getElementById("valide").checked;
@@ -107,40 +108,78 @@ alert("Vérifie d'abord le paiement.");
 return;
 }
 
-const numero="AJCS-"+Date.now().toString(36).toUpperCase();
+const numero="AJCS-"+crypto.randomUUID().slice(0,8).toUpperCase();
+
 const canvas=document.getElementById("ticket");
 const ctx=canvas.getContext("2d");
 
 canvas.hidden=false;
 
-ctx.fillStyle="#171717";
-ctx.fillRect(0,0,1000,600);
+// Fond vert foncé
+ctx.fillStyle="#102b19";
+ctx.fillRect(0,0,1200,700);
 
+// Bande orange
+ctx.fillStyle="#ff8500";
+ctx.fillRect(0,0,1200,18);
+
+// Bande rouge
 ctx.fillStyle="#c90000";
-ctx.fillRect(0,0,1000,140);
-ctx.fillRect(0,560,1000,40);
+ctx.fillRect(0,650,1200,50);
 
+// Motif nappe rouge et blanche
+for(let i=0;i<6;i++){
+for(let j=0;j<4;j++){
+ctx.fillStyle=(i+j)%2===0?"#d71920":"#ffffff";
+ctx.fillRect(i*25,j*25+18,25,25);
+}
+}
+
+// Titre
 ctx.textAlign="center";
-ctx.fillStyle="white";
-ctx.font="bold 45px Arial";
-ctx.fillText("BILLET PICNIC AJCS",500,85);
+ctx.fillStyle="#ffffff";
+ctx.font="bold 34px Arial";
+ctx.fillText("CLUB SCIENTIFIQUE",600,75);
 
-ctx.font="28px Arial";
-ctx.fillText("Association des Jeunes Club Scientifique",500,195);
+ctx.fillStyle="#ff8500";
+ctx.font="bold 85px Arial";
+ctx.fillText("PICNIC AJCS",600,175);
 
-ctx.font="bold 42px Arial";
-ctx.fillText(nom,500,285,900);
+ctx.fillStyle="#ffffff";
+ctx.font="bold 30px Arial";
+ctx.fillText("ÉDITION 2 • JANVIER 2027",600,225);
 
-ctx.font="32px Arial";
-ctx.fillText(billet,500,355);
+// Séparateur
+ctx.fillStyle="#ff8500";
+ctx.fillRect(100,260,1000,5);
 
-ctx.fillStyle="#80e69b";
+// Participant
+ctx.fillStyle="#ffffff";
+ctx.font="bold 48px Arial";
+ctx.fillText(nom.toUpperCase(),600,345,1050);
+
+// Type de billet
+ctx.fillStyle="#ffb33b";
+ctx.font="bold 38px Arial";
+ctx.fillText(billet,600,415);
+
+// Lieu
+ctx.fillStyle="#ffffff";
+ctx.font="30px Arial";
+ctx.fillText("MONA PARADIS — NDJILI BRASSERIE",600,480);
+
+// Validation
+ctx.fillStyle="#9cf5a9";
 ctx.font="bold 32px Arial";
-ctx.fillText("PAIEMENT VALIDE",500,425);
+ctx.fillText("PAIEMENT VALIDÉ",600,545);
 
-ctx.fillStyle="white";
+// Référence
+ctx.fillStyle="#ffffff";
 ctx.font="26px Arial";
-ctx.fillText(numero,500,505);
+ctx.fillText(numero,600,610);
+
+ctx.font="bold 26px Arial";
+ctx.fillText("BILLETTERIE OFFICIELLE AJCS",600,685);
 
 document.getElementById("reference").textContent=
 "Référence : "+numero;
@@ -150,9 +189,8 @@ document.getElementById("download").hidden=false;
 
 function telecharger(){
 const lien=document.createElement("a");
-lien.download="Billet-AJCS.png";
-lien.href=document.getElementById("ticket")
-.toDataURL("image/png");
+lien.download="Billet-PICNIC-AJCS.png";
+lien.href=document.getElementById("ticket").toDataURL("image/png");
 lien.click();
 }
 </script>
