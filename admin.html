@@ -50,6 +50,9 @@ border-radius:10px;
 cursor:pointer;
 font-weight:bold;
 }
+button:disabled{
+opacity:0.6;
+}
 canvas{
 width:100%;
 margin-top:20px;
@@ -90,6 +93,8 @@ J'ai vérifié le paiement
 
 <button id="creer">Créer le billet</button>
 
+<p id="message"></p>
+
 <canvas id="ticket" width="1200" height="700" hidden></canvas>
 
 <button id="download" hidden>
@@ -103,6 +108,13 @@ Télécharger le billet
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
 <script>
+
+const SUPABASE_URL =
+"https://thfytmminqxwhufbhdrg.supabase.co";
+
+const SUPABASE_KEY =
+"COLLE_TA_PUBLISHABLE_KEY_ICI";
+
 const $=id=>document.getElementById(id);
 
 const logo=new Image();
@@ -112,10 +124,12 @@ logo.src="78b11d16-2ffd-4d68-8401-b618ab3e6f9c.jpg";
 $("creer").onclick=async function(){
 
 const nom=$("nom").value.trim();
+const telephone=$("telephone").value.trim();
 const billet=$("billet").value;
+const paiement=$("paiement").value;
 
-if(!nom){
-alert("Entre le nom du participant.");
+if(!nom || !telephone){
+alert("Remplis le nom et le téléphone.");
 return;
 }
 
@@ -132,12 +146,52 @@ return;
 try{
 await logo.decode();
 }catch(e){
-alert("Le logo est introuvable. Vérifie son nom sur GitHub.");
+alert("Le logo est introuvable.");
 return;
 }
 
 const numero="AJCS-"+crypto.randomUUID()
 .slice(0,8).toUpperCase();
+
+$("creer").disabled=true;
+$("message").textContent="Enregistrement en cours...";
+
+try{
+
+const reponse=await fetch(
+SUPABASE_URL+"/rest/v1/r%C3%A9servation",
+{
+method:"POST",
+headers:{
+"apikey":SUPABASE_KEY,
+"Content-Type":"application/json",
+"Prefer":"return=minimal"
+},
+body:JSON.stringify({
+nom:nom,
+telephone:telephone,
+billet:billet,
+paiement:paiement,
+reference:numero,
+statut:"valide"
+})
+}
+);
+
+if(!reponse.ok){
+throw new Error("Erreur Supabase : "+reponse.status);
+}
+
+}catch(e){
+
+$("message").textContent=
+"Enregistrement non confirmé. Vérifie Supabase avant de réessayer.";
+
+alert(e.message);
+$("creer").disabled=false;
+return;
+
+}
 
 const qr=qrcode(0,"M");
 qr.addData(numero);
@@ -149,11 +203,9 @@ const c=canvas.getContext("2d");
 c.fillStyle="#102819";
 c.fillRect(0,0,1200,700);
 
-// Bande orange
 c.fillStyle="#ff8500";
 c.fillRect(0,0,1200,15);
 
-// Nappe rouge et blanche
 for(let x=0;x<8;x++){
 for(let y=0;y<4;y++){
 c.fillStyle=(x+y)%2?"#ffffff":"#d71920";
@@ -161,7 +213,6 @@ c.fillRect(x*25,y*25+15,25,25);
 }
 }
 
-// Logo AJCS
 c.save();
 c.beginPath();
 c.arc(110,190,80,0,Math.PI*2);
@@ -169,7 +220,6 @@ c.clip();
 c.drawImage(logo,30,110,160,160);
 c.restore();
 
-// En-tête
 c.textAlign="center";
 c.fillStyle="#ffffff";
 c.font="bold 34px Arial";
@@ -179,7 +229,6 @@ c.fillStyle="#ff8500";
 c.font="bold 30px Arial";
 c.fillText("ORGANISE UN",650,105);
 
-// Titre PICNIC
 c.save();
 c.translate(650,260);
 c.scale(0.8,1);
@@ -191,32 +240,25 @@ c.restore();
 c.fillStyle="#ff8500";
 c.font="bold 35px Arial";
 c.fillText("ÉDITION 2",650,305);
-
-// Séparateur
 c.fillRect(70,330,1060,5);
 
-// Nom du participant
 c.fillStyle="#ffffff";
 c.font="bold 45px Arial";
 c.fillText(nom.toUpperCase(),420,395,730);
 
-// Type de billet
 c.fillStyle="#ffab22";
 c.font="bold 35px Arial";
 c.fillText(billet,420,450);
 
-// Lieu
 c.fillStyle="#ffffff";
 c.font="28px Arial";
 c.fillText("MONA PARADIS",420,505);
 c.fillText("NDJILI BRASSERIE",420,545);
 
-// Paiement
 c.fillStyle="#a5efad";
 c.font="bold 30px Arial";
 c.fillText("PAIEMENT VALIDÉ",420,600);
 
-// QR code
 const taille=230;
 const marge=24;
 const gauche=890;
@@ -242,12 +284,10 @@ c.fillRect(x,y,x2-x,y2-y);
 }
 }
 
-// Référence
 c.fillStyle="#ffffff";
 c.font="22px Arial";
 c.fillText(numero,1005,620);
 
-// Bande inférieure
 c.fillStyle="#d71920";
 c.fillRect(0,650,1200,50);
 
@@ -259,6 +299,11 @@ canvas.hidden=false;
 $("download").hidden=false;
 
 $("reference").textContent="Référence : "+numero;
+$("message").textContent="Billet enregistré avec succès.";
+
+$("creer").disabled=false;
+$("valide").checked=false;
+
 };
 
 $("download").onclick=function(){
@@ -267,6 +312,7 @@ lien.download="Billet-PICNIC-AJCS.png";
 lien.href=$("ticket").toDataURL("image/png");
 lien.click();
 };
+
 </script>
 </body>
 </html>
