@@ -98,12 +98,12 @@ async function genererBillet() {
   }
 
   const affiche = new Image();
-  affiche.src = "PIC%20NIC.jpeg";
+  affiche.src = "PIC NIC.jpeg";
 
   try {
     await affiche.decode();
   } catch {
-    alert("Ajoute l'image PIC NIC .jpeg sur GitHub.");
+    alert("Ajoute l'image PIC NIC.jpeg sur GitHub.");
     return;
   }
 
