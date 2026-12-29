@@ -88,15 +88,87 @@ canvas {
 <div id="qr" hidden></div>
 
 <script>
-function genererBillet() {
+async function genererBillet() {
   const nom = document.getElementById("nom").value.trim();
   const type = document.getElementById("billet").value;
   const date = document.getElementById("date").value.trim();
 
   if (!nom || !date) {
-    alert("Remplis les informations du participant.");
+    alert("Remplis toutes les informations.");
     return;
   }
+
+  const numero = "AJCS-" +
+    crypto.randomUUID().slice(0, 8).toUpperCase();
+
+  const canvas = document.getElementById("ticket");
+  canvas.width = 1400;
+  canvas.height = 700;
+
+  const ctx = canvas.getContext("2d");
+
+  const affiche = new Image();
+  affiche.src = "affiche.jpeg";
+
+  try {
+    await affiche.decode();
+  } catch {
+    alert("Affiche introuvable : affiche.jpeg");
+    return;
+  }
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, 1400, 700);
+
+  ctx.fillStyle = "#101010";
+  ctx.fillRect(0, 0, 900, 700);
+
+  const scale = Math.min(
+    900 / affiche.width,
+    700 / affiche.height
+  );
+
+  const w = affiche.width * scale;
+  const h = affiche.height * scale;
+
+  ctx.drawImage(
+    affiche, (900-w)/2, (700-h)/2, w, h
+  );
+
+  const qr = document.getElementById("qr");
+  qr.innerHTML = "";
+
+  new QRCode(qr, {
+    text: numero,
+    width: 240,
+    height: 240
+  });
+
+  const qrCanvas = qr.querySelector("canvas");
+
+  if (qrCanvas) {
+    ctx.drawImage(qrCanvas, 1030, 55, 240, 240);
+  }
+
+  ctx.fillStyle = "#111111";
+  ctx.textAlign = "center";
+
+  ctx.font = "bold 30px Arial";
+  ctx.fillText(nom, 1150, 360, 450);
+
+  ctx.font = "bold 25px Arial";
+  ctx.fillText(type, 1150, 415, 450);
+
+  ctx.font = "22px Arial";
+  ctx.fillText(date, 1150, 465, 450);
+  ctx.fillText(numero, 1150, 520);
+
+  ctx.font = "bold 24px Arial";
+  ctx.fillText("BILLET PERSONNEL", 1150, 610);
+
+  canvas.dataset.numero = numero;
+  document.getElementById("result").hidden = false;
+}
 
   const numero = "AJCS-" + crypto.randomUUID().slice(0, 8).toUpperCase();
 
