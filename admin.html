@@ -14,24 +14,25 @@ body {
   font-family: Arial, sans-serif;
   padding: 20px;
 }
-h1 {
+h1, h2 {
   color: #d4af37;
   text-align: center;
 }
 .panel {
   max-width: 500px;
   margin: auto;
-  background: #202020;
   padding: 25px;
+  background: #222;
+  border: 1px solid #d4af37;
   border-radius: 15px;
 }
 input, select, button {
   width: 100%;
-  box-sizing: border-box;
   padding: 14px;
   margin: 10px 0;
-  border-radius: 8px;
   border: none;
+  border-radius: 8px;
+  box-sizing: border-box;
   font-size: 16px;
 }
 button {
@@ -42,11 +43,11 @@ button {
 }
 canvas {
   width: 100%;
-  max-width: 1000px;
   border-radius: 10px;
 }
 #result {
-  margin-top: 25px;
+  max-width: 1100px;
+  margin: 25px auto;
 }
 </style>
 </head>
@@ -56,33 +57,31 @@ canvas {
 <h1>ADMINISTRATION AJCS</h1>
 
 <div class="panel">
-
 <h2>Création de billet</h2>
 
-<label>Nom complet du participant</label>
-<input id="nom" placeholder="Nom complet">
+<label>Nom complet</label>
+<input id="nom" placeholder="Nom du participant">
 
 <label>Type de billet</label>
 <select id="billet">
-  <option value="5 $ - Sans transport">5 $ - Sans transport</option>
-  <option value="8 $ - Avec transport">8 $ - Avec transport</option>
+<option>5 $ - Sans transport</option>
+<option>8 $ - Avec transport</option>
 </select>
 
 <label>Date du pique-nique</label>
 <input id="date" placeholder="Date de l'événement">
 
 <button onclick="genererBillet()">
-  Générer le billet
+Générer le billet
 </button>
-
 </div>
 
 <div id="result" hidden>
-  <canvas id="ticket" width="1200" height="500"></canvas>
+<canvas id="ticket" width="1400" height="850"></canvas>
 
-  <button onclick="telechargerBillet()">
-    Télécharger le billet
-  </button>
+<button onclick="telechargerBillet()">
+Télécharger le billet
+</button>
 </div>
 
 <div id="qr" hidden></div>
@@ -98,144 +97,87 @@ async function genererBillet() {
     return;
   }
 
-  const numero = "AJCS-" +
-    crypto.randomUUID().slice(0, 8).toUpperCase();
-
-  const canvas = document.getElementById("ticket");
-  canvas.width = 1400;
-  canvas.height = 700;
-
-  const ctx = canvas.getContext("2d");
-
   const affiche = new Image();
   affiche.src = "affiche.jpeg";
 
   try {
     await affiche.decode();
   } catch {
-    alert("Affiche introuvable : affiche.jpeg");
+    alert("Ajoute l'image affiche.jpeg sur GitHub.");
     return;
   }
 
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, 1400, 700);
+  const numero = "AJCS-" +
+    crypto.randomUUID().slice(0, 8).toUpperCase();
 
+  const canvas = document.getElementById("ticket");
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, 1400, 850);
+
+  // Affiche officielle à gauche
   ctx.fillStyle = "#101010";
-  ctx.fillRect(0, 0, 900, 700);
+  ctx.fillRect(0, 0, 700, 850);
 
   const scale = Math.min(
-    900 / affiche.width,
-    700 / affiche.height
+    700 / affiche.width,
+    850 / affiche.height
   );
 
   const w = affiche.width * scale;
   const h = affiche.height * scale;
 
   ctx.drawImage(
-    affiche, (900-w)/2, (700-h)/2, w, h
+    affiche,
+    (700 - w) / 2,
+    (850 - h) / 2,
+    w, h
   );
 
+  // Séparation dorée
+  ctx.fillStyle = "#d4af37";
+  ctx.fillRect(700, 0, 8, 850);
+
+  // QR code à droite
   const qr = document.getElementById("qr");
   qr.innerHTML = "";
 
   new QRCode(qr, {
     text: numero,
-    width: 240,
-    height: 240
+    width: 300,
+    height: 300
   });
 
   const qrCanvas = qr.querySelector("canvas");
 
-  if (qrCanvas) {
-    ctx.drawImage(qrCanvas, 1030, 55, 240, 240);
-  }
+  ctx.drawImage(qrCanvas, 895, 90, 300, 300);
 
-  ctx.fillStyle = "#111111";
+  // Informations sous le QR code
   ctx.textAlign = "center";
+  ctx.fillStyle = "#111111";
 
-  ctx.font = "bold 30px Arial";
-  ctx.fillText(nom, 1150, 360, 450);
+  ctx.font = "bold 38px Arial";
+  ctx.fillText("ACCÈS PERSONNEL", 1050, 465, 620);
 
-  ctx.font = "bold 25px Arial";
-  ctx.fillText(type, 1150, 415, 450);
+  ctx.font = "bold 32px Arial";
+  ctx.fillText(nom, 1050, 535, 620);
 
-  ctx.font = "22px Arial";
-  ctx.fillText(date, 1150, 465, 450);
-  ctx.fillText(numero, 1150, 520);
+  ctx.font = "bold 28px Arial";
+  ctx.fillText(type, 1050, 590, 620);
+
+  ctx.font = "26px Arial";
+  ctx.fillText(date, 1050, 645, 620);
 
   ctx.font = "bold 24px Arial";
-  ctx.fillText("BILLET PERSONNEL", 1150, 610);
-
-  canvas.dataset.numero = numero;
-  document.getElementById("result").hidden = false;
-}
-
-  const numero = "AJCS-" + crypto.randomUUID().slice(0, 8).toUpperCase();
-
-  const qr = document.getElementById("qr");
-  qr.innerHTML = "";
-
-  new QRCode(qr, {
-    text: "Billet PICNIC AJCS | " + numero,
-    width: 256,
-    height: 256
-  });
-
-  const canvas = document.getElementById("ticket");
-  const ctx = canvas.getContext("2d");
-
-  const fond = ctx.createLinearGradient(0, 0, 900, 500);
-  fond.addColorStop(0, "#080808");
-  fond.addColorStop(0.5, "#3d2b0b");
-  fond.addColorStop(1, "#101010");
-
-  ctx.fillStyle = fond;
-  ctx.fillRect(0, 0, 1200, 500);
+  ctx.fillText(numero, 1050, 720, 620);
 
   ctx.strokeStyle = "#d4af37";
   ctx.lineWidth = 5;
-  ctx.strokeRect(10, 10, 1180, 480);
+  ctx.strokeRect(3, 3, 1394, 844);
 
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(880, 0, 320, 500);
-
-  ctx.fillStyle = "#d4af37";
-  ctx.font = "bold 28px Arial";
-  ctx.fillText("ASSOCIATION DES JEUNES", 40, 65);
-
-  ctx.font = "bold 42px Arial";
-  ctx.fillText("CLUB SCIENTIFIQUE", 40, 120);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "bold 80px Arial";
-  ctx.fillText("PICNIC AJCS", 40, 220);
-
-  ctx.font = "bold 30px Arial";
-  ctx.fillText("BILLET D'ACCÈS PERSONNEL", 40, 275);
-
-  ctx.font = "28px Arial";
-  ctx.fillText("Nom : " + nom, 40, 335, 800);
-  ctx.fillText("Billet : " + type, 40, 380, 800);
-  ctx.fillText("Date : " + date, 40, 425, 800);
-
-  const qrCanvas = qr.querySelector("canvas");
-
-  if (qrCanvas) {
-    ctx.drawImage(qrCanvas, 910, 75, 260, 260);
-  }
-
-  ctx.fillStyle = "#111111";
-  ctx.textAlign = "center";
-  ctx.font = "bold 24px Arial";
-  ctx.fillText("CODE DU BILLET", 1040, 385);
-
-  ctx.font = "20px Arial";
-  ctx.fillText(numero, 1040, 425);
-
-  ctx.textAlign = "left";
-
-  document.getElementById("result").hidden = false;
   canvas.dataset.numero = numero;
+  document.getElementById("result").hidden = false;
 }
 
 function telechargerBillet() {
